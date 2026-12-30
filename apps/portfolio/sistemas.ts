@@ -48,4 +48,11 @@ export const sistemas: Sistema[] = [
     fundo: '#ffd21f', texto: '#33200f', botao: '#4a2c14', sobreBotao: '#ffffff',
     capturas: { computador: ['logistica/painel', 'Entrar como administrador'], celular: ['logistica/rastreio?codigo=DEMO222222'] },
   },
+  {
+    app: 'jogo', tipo: 'Página de jogo', marca: 'Vitrine do jogo',
+    beneficio: 'Uma página pronta para apresentar um jogo próprio, à espera das imagens, do vídeo e do link.',
+    recursos: ['Imagem principal e galeria ampliável', 'Vídeo do YouTube ou arquivo', 'Exemplo preenchido com desenhos abstratos'],
+    fundo: '#9be8c0', texto: '#1b1033', botao: '#1b1033', sobreBotao: '#ffffff',
+    capturas: { computador: ['jogo/', undefined, ['Ver com exemplo']], celular: ['jogo/'] },
+  },
 ]

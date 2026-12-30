@@ -1,0 +1,1 @@
+{"name":"@pf/jogo","private":true,"version":"1.0.0","type":"module","dependencies":{"@fontsource-variable/bricolage-grotesque":"^6.0.2","@pf/core":"*","@pf/dominio":"*"}}

@@ -8,10 +8,10 @@
 - [x] 4 Oficina
 - [x] 5 Loja virtual
 - [x] 6 Logística
-- [x] Página inicial (recebe cada sistema quando fica pronto)
+- [x] 7 Vitrine do jogo
+- [x] Página inicial
 
 ## Falta
-- [ ] 7 Vitrine do jogo
 - [ ] Conferir links publicados e verificação final
 
 ## Decisões

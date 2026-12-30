@@ -8,9 +8,9 @@ export function App() {
     <>
       <header className="capa"><div className="miolo">
         <nav aria-label="Principal"><strong>{c.nome}</strong><a href={c.textos.github}>Código no GitHub</a></nav>
-        <h1>Sistemas que você pode testar agora</h1>
-        <p>Abra, clique e crie registros à vontade. Tudo roda no seu navegador, sem cadastro.</p>
-        <ul className="indice">{sistemas.map((s) => <li key={s.app}><a href={`#${s.app}`}>{s.tipo}</a></li>)}</ul>
+        <div className="chamada"><h1>Sistemas que você pode testar agora</h1>
+          <p>Abra, clique e crie registros à vontade. Tudo roda no seu navegador, sem cadastro.</p></div>
+        <ul className="indice">{sistemas.map((s) => <li key={s.app}><a href={`#${s.app}`} style={{ background: s.fundo, color: s.texto }}>{s.tipo}</a></li>)}</ul>
       </div></header>
       <main>
         {sistemas.map((s) => (
@@ -28,7 +28,7 @@ export function App() {
         ))}
       </main>
       <footer className="miolo fim">
-        <section><h2>O que é demonstração</h2><p>As marcas, pessoas e números são fictícios. O que você digita fica salvo só neste navegador, e cada sistema tem um botão para restaurar os dados. Nenhuma cobrança ou mensagem real é feita.</p></section>
+        <section><h2>O que é demonstração</h2><p>As marcas, pessoas e números são fictícios. O que você digita fica salvo só neste navegador, e um botão restaura os dados quando você quiser. Nenhuma cobrança ou mensagem real é feita.</p></section>
         <section><h2>Como vira um projeto real</h2><p>Nome, logo, cores, textos, contatos e módulos mudam em um arquivo de configuração. A mesma interface funciona com Firebase, com login, regras de segurança e funções no servidor.</p>
           <p><a href={c.textos.github}>Ver o código e a documentação</a></p></section>
         {(c.contatos.email || c.contatos.whatsapp) && <section><h2>Vamos conversar</h2>

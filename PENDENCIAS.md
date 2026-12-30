@@ -7,7 +7,7 @@
 
 ## Para completar o portfólio
 - [ ] Contato na página inicial: e-mail e/ou WhatsApp em `apps/portfolio/cliente.config.ts` (vazio, o bloco não aparece)
-- [ ] Vitrine: nome, imagens, vídeo e link do jogo
+- [ ] Vitrine: nome, imagens, vídeo e link do jogo em `apps/jogo/cliente.config.ts`
 
 ## Só para o modo produção
 - [ ] Projeto Firebase no plano Blaze
