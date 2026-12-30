@@ -18,6 +18,7 @@
     "build": "node scripts/build.mjs",
     "servir": "node scripts/servir.mjs",
     "e2e": "playwright test",
+    "teste:producao": "node scripts/producao.mjs",
     "segredos": "node scripts/segredos.mjs",
     "capturas": "node scripts/capturas.mjs",
     "verificar": "npm run segredos && npm run tipos && npm run teste && npm run build && npm run e2e"

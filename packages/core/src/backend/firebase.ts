@@ -12,6 +12,8 @@ import type { Backend } from './tipos'
 
 const mensagens: Record<string, string> = {
   'auth/invalid-credential': 'E-mail ou senha incorretos.',
+  'auth/wrong-password': 'E-mail ou senha incorretos.',
+  'auth/user-not-found': 'E-mail ou senha incorretos.',
   'auth/email-already-in-use': 'Já existe uma conta com este e-mail.',
   'auth/weak-password': 'A senha precisa de pelo menos 8 caracteres.',
   'auth/invalid-email': 'Informe um e-mail válido.',

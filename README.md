@@ -2,6 +2,18 @@
 
 Demonstrações funcionais para pequenos negócios, prontas para adaptar. **Marcas, pessoas e números são fictícios.** Nada aqui cobra, envia mensagens ou usa dados reais.
 
+## Sistemas
+
+| Sistema | Marca fictícia | Documentação |
+|---|---|---|
+| Site empresarial | Cumeeira | [apps/site](apps/site/README.md) |
+| Agenda online | Estúdio Avelã | [apps/agenda](apps/agenda/README.md) |
+| Atendimento WhatsApp | Petluar | [apps/atendimento](apps/atendimento/README.md) |
+| Oficina | Torque 8 | [apps/oficina](apps/oficina/README.md) |
+| Loja virtual | Serra Miúda | [apps/loja](apps/loja/README.md) |
+| Logística | Bem-te-vi | [apps/logistica](apps/logistica/README.md) |
+| Vitrine do jogo | à espera do material | [apps/jogo](apps/jogo/README.md) |
+
 <!--links-->
 
 ## Rodar
@@ -19,6 +31,7 @@ npm run build && npm run servir   # tudo, como no GitHub Pages: http://localhost
 | `npm run teste` | regras de negócio, exportação e contraste das cores |
 | `npm run teste:regras` | regras do Firestore e ações do servidor, no emulador |
 | `npm run e2e` | fluxos no navegador, em celular e computador (depois do build) |
+| `npm run teste:producao` | login, Functions e regras em modo produção, no navegador e no emulador |
 | `npm run segredos` | procura chaves, senhas e dados pessoais nos arquivos e no histórico |
 | `npm run capturas` | refaz as imagens da página inicial |
 
@@ -41,4 +54,4 @@ npm run build && npm run servir   # tudo, como no GitHub Pages: http://localhost
 3. Publique as regras e as Functions: `cd firebase && npx firebase-tools deploy --only firestore,functions --project SEU_PROJETO`.
 4. Crie sua conta pelo sistema e dê a ela o papel de administrador com `scripts/definir-papel.mjs`.
 
-Use um projeto Firebase por cliente. Segredos ficam no Secret Manager, nunca no código. O modo produção foi testado no emulador, ainda não em um projeto real.
+Use um projeto Firebase por cliente. Segredos ficam no Secret Manager, nunca no código. No emulador, `npm run teste:producao` abre o navegador e percorre login, site, loja e logística; as ações e regras de todos os sistemas são testadas por `npm run teste:regras`. Nada foi testado ainda em um projeto Firebase real.

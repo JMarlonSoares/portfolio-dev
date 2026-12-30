@@ -17,7 +17,7 @@ export function configurar(o: Opcoes): UserConfig {
   const solo = process.env.APP_SOLO === o.app
   const base = o.app === 'portfolio' || solo ? basePath : `${basePath}${o.app}/`
   const site = (process.env.SITE_URL ?? 'https://jmarlonsoares.github.io').replace(/\/$/, '')
-  const saida = path.join(raiz, 'dist', o.app === 'portfolio' || solo ? '' : o.app)
+  const saida = path.join(raiz, process.env.PASTA_SAIDA ?? 'dist', o.app === 'portfolio' || solo ? '' : o.app)
   const cabecalho = (p: Pagina) => {
     const url = `${site}${base}${p.caminho.replace(/^\//, '')}${p.caminho === '/' ? '' : '/'}`
     const d = esc(p.descricao ?? o.descricao)

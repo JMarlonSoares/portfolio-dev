@@ -1,16 +1,10 @@
 import { ErroNegocio, type Ator, type CodigoErro, type Papel } from '@pf/dominio'
-import { initializeApp } from 'firebase-admin/app'
-import { getFirestore } from 'firebase-admin/firestore'
 import { logger } from 'firebase-functions'
 import { defineBoolean, defineString } from 'firebase-functions/params'
-import { setGlobalOptions } from 'firebase-functions/v2'
 import { HttpsError, onCall, type FunctionsErrorCode } from 'firebase-functions/v2/https'
+import { db } from './banco'
 import { executarNoFirestore } from './executar'
 
-initializeApp()
-export const db = getFirestore()
-db.settings({ ignoreUndefinedProperties: true })
-setGlobalOptions({ region: 'southamerica-east1', maxInstances: 10 })
 
 const fuso = defineString('FUSO', { default: 'America/Sao_Paulo' })
 /** Deixe false: o pagamento de teste nunca deve aprovar pedidos reais. */
@@ -37,7 +31,8 @@ export const executar = onCall(async (req) => {
 })
 
 // Só entram na publicação quando ligadas, para os outros sistemas não exigirem segredos da Meta.
-const whatsapp = process.env.WHATSAPP_ATIVO === 'true' ? await import('./whatsapp-funcoes') : null
+// Com require, e não await import: o Firebase não carrega Functions com await no topo do arquivo.
+const whatsapp = process.env.WHATSAPP_ATIVO === 'true' ? (require('./whatsapp-funcoes') as typeof import('./whatsapp-funcoes')) : null
 export const webhookWhatsApp = whatsapp?.webhookWhatsApp
 export const processarMensagem = whatsapp?.processarMensagem
 export const enviarMensagem = whatsapp?.enviarMensagem

@@ -5,7 +5,7 @@ import path from 'node:path'
 import { raiz } from './apps.mjs'
 const base = process.env.BASE_PATH ?? '/portfolio-dev/'
 const porta = Number(process.env.PORT ?? 4173)
-const dist = path.join(raiz, 'dist')
+const dist = path.join(raiz, process.env.PASTA_SAIDA ?? 'dist')
 const tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain', '.json': 'application/json' }
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x')
