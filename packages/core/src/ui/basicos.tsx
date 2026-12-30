@@ -1,5 +1,5 @@
 import {
-  useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode,
+  useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode,
   type SelectHTMLAttributes, type TextareaHTMLAttributes,
 } from 'react'
 import { useApp } from '../contexto'
@@ -94,18 +94,20 @@ export interface Coluna<T> { titulo: string; celula: (item: T) => ReactNode; dir
 /** No celular, cada linha vira um cartão com os títulos das colunas. */
 export function Tabela<T extends { id: string }>({ itens, colunas, acoes, vazio, rotulo }:
   { itens: T[]; colunas: Coluna<T>[]; acoes?: (i: T) => ReactNode; vazio: string; rotulo: string }) {
+  const [limite, setLimite] = useState(25)
   if (!itens.length) return <Vazio titulo={vazio} />
-  return (
+  return (<>
     <table className="tabela" aria-label={rotulo}>
       <thead><tr>{colunas.map((c) => <th key={c.titulo} className={c.direita ? 'direita' : ''}>{c.titulo}</th>)}{acoes && <th><span className="so-leitor">Ações</span></th>}</tr></thead>
-      <tbody>{itens.map((i) => (
+      <tbody>{itens.slice(0, limite).map((i) => (
         <tr key={i.id}>
           {colunas.map((c) => <td key={c.titulo} data-titulo={c.titulo} className={c.direita ? 'direita' : ''}>{c.celula(i)}</td>)}
           {acoes && <td className="acoes"><div className="linha">{acoes(i)}</div></td>}
         </tr>
       ))}</tbody>
     </table>
-  )
+    {itens.length > limite && <Botao variante="secundario" onClick={() => setLimite(limite + 50)}>Mostrar mais ({itens.length - limite})</Botao>}
+  </>)
 }
 
 export function Modal({ titulo, aoFechar, children, largo }: { titulo: string; aoFechar: () => void; children: ReactNode; largo?: boolean }) {

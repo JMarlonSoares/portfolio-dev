@@ -7,6 +7,7 @@ service cloud.firestore {
     function admin() { return papel('admin'); }
     function novo() { return request.resource.data; }
     function texto(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+    function inteiro(v, min, max) { return v is int && v >= min && v <= max; }
     function campos(lista) { return novo().keys().hasOnly(lista) && novo().keys().hasAll(lista); }
 
     match /clientes/{id} {
@@ -16,6 +17,30 @@ service cloud.firestore {
         && texto(novo().observacoes, 0, 500) && texto(novo().criadoEm, 0, 40);
     }
     match /contatos/{id} { allow read: if admin(); }
+
+    // Agenda
+    match /servicos/{id} {
+      allow read: if true;
+      allow create, update: if admin() && campos(['nome', 'descricao', 'duracao', 'preco', 'ativo'])
+        && texto(novo().nome, 2, 80) && texto(novo().descricao, 0, 300) && inteiro(novo().duracao, 5, 480)
+        && inteiro(novo().preco, 0, 100000000) && novo().ativo is bool;
+    }
+    match /profissionais/{id} {
+      allow read: if true;
+      allow create, update: if admin() && campos(['nome', 'funcao', 'servicos', 'jornada', 'ativo'])
+        && texto(novo().nome, 2, 80) && texto(novo().funcao, 0, 80) && novo().ativo is bool
+        && novo().servicos is list && novo().servicos.size() > 0 && novo().servicos.size() <= 60
+        && novo().jornada is list && novo().jornada.size() == 7;
+    }
+    match /ajustes/agenda {
+      allow read: if true;
+      allow create, update: if admin() && campos(['intervalo', 'antecedencia', 'limiteCancelar', 'diasAbertos'])
+        && inteiro(novo().intervalo, 5, 120) && inteiro(novo().antecedencia, 0, 10080)
+        && inteiro(novo().limiteCancelar, 0, 168) && inteiro(novo().diasAbertos, 1, 180);
+    }
+    match /ocupacao/{id} { allow read: if true; }
+    match /bloqueios/{id} { allow read: if admin(); }
+    match /agendamentos/{id} { allow read: if admin() || (request.auth != null && resource.data.clienteUid == request.auth.uid); }
     // <sistemas>
   }
 }

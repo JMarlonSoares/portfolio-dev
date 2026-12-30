@@ -3,10 +3,10 @@
 ## Feito
 - [x] Base: domínio, core, modos demo e produção, regras, Functions, testes, build e publicação
 - [x] 1 Site
+- [x] 2 Agenda
 - [x] Página inicial (recebe cada sistema quando fica pronto)
 
 ## Falta
-- [ ] 2 Agenda
 - [ ] 3 Atendimento WhatsApp
 - [ ] 4 Oficina
 - [ ] 5 Loja virtual
