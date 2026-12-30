@@ -1,0 +1,12 @@
+import './base.css'
+
+export * from './config'
+export * from './contexto'
+export * from './iniciar'
+export * from './backend/tipos'
+export { criarBackendDemo, criarTx, type Banco, type Semente } from './backend/demo'
+export * from './ui/basicos'
+export * from './ui/exportar'
+export * from './paginas/Entrar'
+export * from './paginas/Painel'
+export * from './paginas/Clientes'

@@ -1,9 +1,15 @@
 # Pendências do dono
+
 ## Para publicar
-- [x] Criar o repositório público portfolio-dev
-- [x] Dar ao Claude acesso ao repositório
-- [ ] Settings > Pages > Source: GitHub Actions
-- [x] Liberar jmarlonsoares.github.io na rede do ambiente (para testar os links publicados)
-## Opcional, não impede o início
-- [ ] Nome, imagens, vídeo e link do jogo
-- [ ] Projeto Firebase, conta da API da Meta e chave de IA (só para o modo produção)
+- [x] Criar o repositório público e dar acesso
+- [x] Liberar jmarlonsoares.github.io na rede do ambiente
+- [ ] **Ativar o Pages:** Settings > Pages > Source: GitHub Actions. Depois, Actions > Testar e publicar > Run workflow
+
+## Para completar o portfólio
+- [ ] Contato na página inicial: e-mail e/ou WhatsApp em `apps/portfolio/cliente.config.ts` (vazio, o bloco não aparece)
+- [ ] Vitrine: nome, imagens, vídeo e link do jogo
+
+## Só para o modo produção
+- [ ] Projeto Firebase no plano Blaze
+- [ ] Conta da API oficial do WhatsApp (Meta) e chave de IA
+- [ ] Provedor de pagamento e de frete reais

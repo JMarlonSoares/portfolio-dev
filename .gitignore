@@ -7,3 +7,5 @@ dist/
 .firebase/
 test-results/
 playwright-report/
+firebase/functions/lib/
+*-debug.log

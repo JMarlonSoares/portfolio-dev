@@ -1,17 +1,20 @@
 # Progresso
-Situação em 26/12/2026: nenhum código escrito. Início autorizado: quarta, 30/12/2026, depois das 4h.
 
 ## Feito
-- Requisitos salvos em CLAUDE.md.
-- Repositório público criado e conectado.
-
-## Plano técnico (proposta)
-- packages/dominio: regras de negócio puras com Zod, usadas no demo e nas Functions.
-- packages/core: login, painel, tema, exportação e os dois modos de dados.
-- firebase/: regras do Firestore, Functions e testes no emulador.
-- apps/: um app por sistema, mais o portfólio.
+- [x] Base: domínio, core, modos demo e produção, regras, Functions, testes, build e publicação
+- [x] 1 Site
+- [x] Página inicial (recebe cada sistema quando fica pronto)
 
 ## Falta
-- [ ] Base
-- [ ] 1 Site  - [ ] 2 Agenda  - [ ] 3 WhatsApp  - [ ] 4 Oficina  - [ ] 5 Loja  - [ ] 6 Logística  - [ ] 7 Vitrine
-- [ ] Página inicial, Actions, Pages e verificação final
+- [ ] 2 Agenda
+- [ ] 3 Atendimento WhatsApp
+- [ ] 4 Oficina
+- [ ] 5 Loja virtual
+- [ ] 6 Logística
+- [ ] 7 Vitrine do jogo
+- [ ] Conferir links publicados e verificação final
+
+## Decisões
+- As regras de negócio ficam em `packages/dominio` e rodam por ações: `executar(nome, dados)`.
+- Rotas no Pages: um `index.html` por rota conhecida e `404.html` que devolve as demais ao sistema certo.
+- `playwright` fixado em 1.63.0 e `firebase-tools` em 15.40.0 (a 16 exige Java 25).
