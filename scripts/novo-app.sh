@@ -20,3 +20,5 @@ cat > "apps/$n/index.html" <<'H'
   </body>
 </html>
 H
+# Sem isto o npm ci falha no GitHub: o arquivo de travas precisa conhecer o sistema novo.
+npm install --no-audit --no-fund
