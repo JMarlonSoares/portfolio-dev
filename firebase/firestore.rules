@@ -51,6 +51,14 @@ service cloud.firestore {
     }
     match /conversas/{id} { allow read: if admin(); }
     match /mensagens/{id} { allow read: if admin(); }
+
+    // Oficina: o cliente vê o que é do e-mail dele, e só depois de confirmar o e-mail.
+    function meuEmail(dono) { return request.auth != null && request.auth.token.get('email_verified', false) == true && dono != '' && dono == request.auth.token.email; }
+    match /veiculos/{id} { allow read: if admin(); }
+    match /pecas/{id} { allow read: if admin(); }
+    match /movimentos/{id} { allow read: if admin(); }
+    match /orcamentos/{id} { allow read: if admin() || (resource.data.visivel == true && meuEmail(resource.data.clienteEmail)); }
+    match /ordens/{id} { allow read: if admin() || meuEmail(resource.data.clienteEmail); }
     // <sistemas>
   }
 }

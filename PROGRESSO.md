@@ -5,10 +5,10 @@
 - [x] 1 Site
 - [x] 2 Agenda
 - [x] 3 Atendimento WhatsApp
+- [x] 4 Oficina
 - [x] Página inicial (recebe cada sistema quando fica pronto)
 
 ## Falta
-- [ ] 4 Oficina
 - [ ] 5 Loja virtual
 - [ ] 6 Logística
 - [ ] 7 Vitrine do jogo

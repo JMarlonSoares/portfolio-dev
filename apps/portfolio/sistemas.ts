@@ -27,4 +27,11 @@ export const sistemas: Sistema[] = [
     fundo: '#cfc6ff', texto: '#1f1a4d', botao: '#4a3aa8', sobreBotao: '#ffffff',
     capturas: { computador: ['atendimento/', '', ['Consulta na sexta de manhã']], celular: ['atendimento/', '', ['Consulta na sexta de manhã']] },
   },
+  {
+    app: 'oficina', tipo: 'Oficina', marca: 'Torque 8',
+    beneficio: 'Orçamento aprovado pelo celular vira ordem de serviço, com o estoque em dia.',
+    recursos: ['Orçamento em PDF e link de aprovação', 'Ordens por etapa, do início à entrega', 'Peças que saem do estoque sozinhas'],
+    fundo: '#c81e2c', texto: '#ffffff', botao: '#131416', sobreBotao: '#ffffff',
+    capturas: { computador: ['oficina/painel', 'Entrar como administrador'], celular: ['oficina/orcamento#demo-orcamento-1006'] },
+  },
 ]

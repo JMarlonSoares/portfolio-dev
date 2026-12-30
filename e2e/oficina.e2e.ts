@@ -1,0 +1,42 @@
+import { baixarArquivo, conferirTela, entrar, expect, test } from './apoio'
+
+const admin = 'Entrar como administrador'; const cliente = 'Entrar como cliente'
+test('orçamento novo: rascunho, link, aprovação pelo cliente e ordem de serviço', async ({ page }) => {
+  await entrar(page, 'oficina', admin); await page.getByRole('link', { name: 'Orçamentos' }).click(); await conferirTela(page)
+  await page.getByRole('button', { name: 'Novo orçamento' }).click(); const f = page.getByRole('dialog', { name: 'Novo orçamento' })
+  await f.getByRole('button', { name: 'Novo cliente' }).click(); const fc = page.getByRole('dialog', { name: 'Novo cliente' }); await fc.getByLabel('Nome').fill('Zuleica Teste'); await fc.getByLabel('Telefone').fill('(00) 90000-7777'); await fc.getByRole('button', { name: 'Salvar' }).click()
+  await expect(f.getByLabel('Cliente', { exact: true })).toHaveValue(/.+/); await f.getByRole('button', { name: 'Novo veículo' }).click(); const fv = page.getByRole('dialog', { name: 'Novo veículo' })
+  await fv.getByLabel('Placa').fill('12'); await fv.getByLabel('Ano').fill('2018'); await fv.getByLabel('Marca').fill('Honda'); await fv.getByLabel('Modelo').fill('Fit'); await fv.getByLabel('Quilometragem').fill('54.000')
+  await fv.getByRole('button', { name: 'Salvar' }).click(); await expect(page.getByText('Informe uma placa válida')).toBeVisible(); await fv.getByLabel('Placa').fill('yyy-1b22'); await fv.getByRole('button', { name: 'Salvar' }).click(); await expect(fv).toHaveCount(0)
+  await f.getByLabel('Relato do cliente').fill('Luz do óleo acesa'); await f.getByLabel('Serviço').fill('Diagnóstico'); await f.getByLabel('Valor unitário').fill('120,50')
+  await f.getByRole('button', { name: 'Peça', exact: true }).click(); const i2 = f.getByRole('group', { name: 'Item 2' }); await i2.getByLabel('Peça', { exact: true }).selectOption('oleo'); await i2.getByLabel('Qtd.').fill('4'); await f.getByLabel('Desconto').fill('8,50'); await expect(f.locator('.total')).toContainText('320,00'); await conferirTela(page)
+  await f.getByRole('button', { name: 'Salvar rascunho' }).click(); const d = page.getByRole('dialog', { name: /Orçamento \d/ }); await expect(d).toContainText('320,00')
+  const pdf = await baixarArquivo(page, 'PDF'); expect(pdf.dados.subarray(0, 5).toString()).toBe('%PDF-'); expect(pdf.dados.length).toBeGreaterThan(3000)
+  await d.getByRole('button', { name: 'Gerar link' }).click(); const link = await d.getByLabel('Link para o cliente').inputValue(); expect(link).toContain('/oficina/orcamento#'); await conferirTela(page)
+  await d.getByRole('button', { name: 'Fechar' }).click(); await page.getByRole('button', { name: 'Sair' }).click(); await page.goto('about:blank'); await page.goto(link)
+  await expect(page.getByRole('heading', { name: /Orçamento \d/ })).toBeVisible(); await conferirTela(page); await page.getByLabel('Seu nome').fill('Zuleica'); await page.getByRole('button', { name: /Aprovar R/ }).click(); await expect(page.getByText(/Aprovado em/)).toBeVisible(); await conferirTela(page)
+  await entrar(page, 'oficina', admin); await page.getByRole('button', { name: /YYY1B22/ }).click(); const os = page.getByRole('dialog'); await os.getByLabel('Mecânico').fill('Lia'); await os.getByLabel('Recado').fill('Peça a caminho'); await os.getByRole('button', { name: 'Salvar dados' }).click(); await expect(page.getByText('Ordem atualizada.')).toBeVisible(); await conferirTela(page)
+  for (const b of ['Iniciar serviço', 'Marcar como pronta', 'Entregar ao cliente']) await os.getByRole('button', { name: b }).click()
+  await expect(os.getByRole('listitem').filter({ hasText: 'Entregue' }).first()).toBeVisible(); await os.getByRole('button', { name: 'Fechar' }).click(); await expect(page.getByLabel('Pronta').getByText('YYY1B22')).toHaveCount(0)
+  await page.getByRole('link', { name: 'Estoque', exact: true }).click(); await expect(page.getByRole('row', { name: /Óleo 5W30.*OL-530/ })).toContainText('30'); await conferirTela(page)
+})
+test('cliente responde pela própria área e vê o andamento', async ({ page }) => {
+  await page.goto('oficina/'); await conferirTela(page); await page.getByRole('link', { name: 'Ver meus serviços' }).click(); await page.getByRole('button', { name: cliente }).click(); await expect(page.getByRole('heading', { name: 'Orçamentos' })).toBeVisible(); await conferirTela(page)
+  await page.getByRole('link', { name: 'Ver e responder' }).click(); await page.getByRole('button', { name: 'Recusar' }).click(); await page.getByLabel('Motivo').fill('Vou pensar'); await conferirTela(page); await page.getByRole('button', { name: 'Confirmar recusa' }).click(); await expect(page.getByText(/Recusado em/)).toBeVisible()
+  await page.goto('oficina/painel'); await expect(page.getByText('não tem acesso')).toBeVisible()
+  await page.goto('oficina/orcamento#falso'); await page.reload(); await expect(page.getByText('Este link não vale mais.')).toBeVisible()
+})
+test('falta de peça impede o início e o cancelamento devolve o estoque', async ({ page }) => {
+  await entrar(page, 'oficina', admin); await conferirTela(page); await page.getByRole('link', { name: 'Orçamentos' }).click(); await page.getByRole('row', { name: /1006/ }).getByRole('button', { name: 'Abrir' }).click(); await page.getByRole('button', { name: 'Aprovado por telefone' }).click(); await expect(page.getByRole('dialog').getByText('Aprovado', { exact: true })).toBeVisible(); await page.getByRole('button', { name: 'Fechar', exact: true }).click()
+  await page.getByRole('link', { name: 'Estoque' }).click(); const linha = page.getByRole('table', { name: 'Peças' }).getByRole('row', { name: /Pastilha/ }); await linha.getByRole('button', { name: 'Movimentar' }).click(); const f = page.getByRole('dialog'); await f.getByLabel('Tipo').selectOption('saida'); await f.getByLabel('Quantidade').fill('9'); await f.getByLabel('Motivo').fill('Perda'); await f.getByRole('button', { name: 'Registrar' }).click(); await expect(page.getByText('não pode ficar negativo')).toBeVisible()
+  await f.getByLabel('Quantidade').fill('2'); await f.getByRole('button', { name: 'Registrar' }).click(); await expect(f).toHaveCount(0)
+  await page.getByRole('link', { name: 'Ordens' }).click(); await page.getByLabel('Aguardando').getByRole('button', { name: /ZZZ1A23/ }).click(); await page.getByRole('button', { name: 'Iniciar serviço' }).click(); await expect(page.getByText('Estoque insuficiente')).toBeVisible(); await page.getByRole('dialog').getByRole('button', { name: 'Fechar' }).click()
+  await page.getByLabel('Em execução').getByRole('button').click(); await page.getByRole('button', { name: 'Cancelar ordem' }).click(); await page.getByRole('dialog', { name: 'Cancelar ordem' }).getByRole('button', { name: 'Cancelar ordem' }).click(); await expect(page.getByText('Ordem cancelada')).toBeVisible(); await page.getByRole('dialog').getByRole('button', { name: 'Fechar' }).click()
+  await page.getByRole('link', { name: 'Estoque', exact: true }).click(); await expect(page.getByRole('table', { name: 'Peças' }).getByRole('row', { name: /Vela/ })).toContainText('20')
+})
+test('cadastros e exportação', async ({ page }) => {
+  await entrar(page, 'oficina', admin); const csv = await baixarArquivo(page, 'CSV'); expect(csv.dados.toString()).toContain('ZZZ7C89'); await baixarArquivo(page, 'Excel')
+  await page.getByRole('link', { name: 'Veículos' }).click(); await page.getByLabel('Buscar por placa').fill('gol'); await expect(page.getByRole('table').getByRole('row').filter({ hasText: 'Gol' })).toHaveCount(1); await conferirTela(page); await page.getByRole('button', { name: 'Excluir' }).click(); await page.getByRole('dialog').getByRole('button', { name: 'Excluir' }).click(); await expect(page.getByText('não pode ser excluído')).toBeVisible()
+  await page.getByRole('link', { name: 'Clientes' }).click(); await page.getByRole('row', { name: /Helena/ }).getByRole('button', { name: 'Excluir' }).click(); await page.getByRole('dialog').getByRole('button', { name: 'Excluir' }).click(); await expect(page.getByText('Este cliente tem veículos')).toBeVisible()
+  await page.getByRole('link', { name: 'Estoque' }).click(); await page.getByRole('button', { name: 'Nova peça' }).click(); await page.getByLabel('Nome', { exact: true }).fill('Palheta'); await page.getByLabel('Preço').fill('39,90'); await conferirTela(page); await page.getByRole('button', { name: 'Salvar' }).click(); await expect(page.getByRole('row', { name: /Palheta/ })).toContainText('Repor')
+})

@@ -41,9 +41,10 @@ export const acoesComuns = {
   'clientes.excluir': acao('admin', z.object({ id: zId }), async ({ tx }, { id }) => {
     const usos = [
       ...(await tx.listar('veiculos', [['clienteId', '==', id]])),
+      ...(await tx.listar('orcamentos', [['clienteId', '==', id]])),
       ...(await tx.listar('ordens', [['clienteId', '==', id]])),
     ]
-    if (usos.length) falhar('regra', 'Este cliente tem veículos ou ordens. Exclua ou transfira esses registros antes.')
+    if (usos.length) falhar('regra', 'Este cliente tem veículos, orçamentos ou ordens. Exclua ou transfira esses registros antes.')
     tx.apagar('clientes', id)
     return { ok: true }
   }),
