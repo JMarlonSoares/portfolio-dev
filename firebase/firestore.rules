@@ -41,6 +41,16 @@ service cloud.firestore {
     match /ocupacao/{id} { allow read: if true; }
     match /bloqueios/{id} { allow read: if admin(); }
     match /agendamentos/{id} { allow read: if admin() || (request.auth != null && resource.data.clienteUid == request.auth.uid); }
+
+    // Atendimento
+    match /empresa/atendimento {
+      allow read: if admin();
+      allow create, update: if admin() && campos(['nome', 'saudacao', 'endereco', 'horario', 'transferencia', 'informacoes'])
+        && texto(novo().nome, 2, 80) && texto(novo().saudacao, 5, 300) && texto(novo().endereco, 3, 200) && texto(novo().horario, 3, 200)
+        && texto(novo().transferencia, 5, 300) && texto(novo().informacoes, 0, 2000);
+    }
+    match /conversas/{id} { allow read: if admin(); }
+    match /mensagens/{id} { allow read: if admin(); }
     // <sistemas>
   }
 }

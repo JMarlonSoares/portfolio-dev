@@ -4,10 +4,10 @@
 - [x] Base: domínio, core, modos demo e produção, regras, Functions, testes, build e publicação
 - [x] 1 Site
 - [x] 2 Agenda
+- [x] 3 Atendimento WhatsApp
 - [x] Página inicial (recebe cada sistema quando fica pronto)
 
 ## Falta
-- [ ] 3 Atendimento WhatsApp
 - [ ] 4 Oficina
 - [ ] 5 Loja virtual
 - [ ] 6 Logística

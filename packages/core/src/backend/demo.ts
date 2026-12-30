@@ -155,7 +155,7 @@ export function criarBackendDemo(idApp: string, semente: Semente, fuso: string):
       const rodar = async () => {
         const banco = carregar().banco
         const { tx, aplicar } = criarTx(banco)
-        const r = await rodarAcao(acoes[nome] as unknown as Acao, { tx, ator: sessao(), agora: new Date(), fuso, pagamentoTeste: true }, dados)
+        const r = await rodarAcao(acoes[nome] as unknown as Acao, { tx, ator: sessao(), agora: new Date(), fuso, pagamentoTeste: true, simulador: true }, dados)
         aplicar()
         salvar()
         return r as never

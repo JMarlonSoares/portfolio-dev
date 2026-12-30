@@ -14,10 +14,13 @@ for (const s of sistemas.filter((x) => !so.length || so.includes(x.app))) {
   for (const [nome, largura, altura] of [['computador', 1280, 800], ['celular', 390, 780]]) {
     const ctx = await nav.newContext({ viewport: { width: largura, height: altura }, deviceScaleFactor: nome === 'celular' ? 1.5 : 1.25, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' })
     const p = await ctx.newPage()
-    const [rota, papel] = s.capturas[nome]
+    const [rota, papel, toques = []] = s.capturas[nome]
     if (papel) { await p.goto(`${url}${s.app}/entrar`); await p.getByRole('button', { name: papel }).click(); await p.waitForTimeout(400) }
     await p.goto(url + rota)
     await p.waitForTimeout(1200)
+    // Alguns sistemas só mostram o que fazem depois de um ou mais toques.
+    for (const t of toques) { await p.getByRole('button', { name: t, exact: true }).click(); await p.waitForTimeout(1000) }
+    if (toques.length && nome === 'celular') await p.evaluate(() => document.querySelector('.aparelho')?.scrollIntoView({ block: 'start', behavior: 'instant' }))
     const png = (await p.screenshot()).toString('base64')
     const webp = await p.evaluate(async (b) => {
       const i = new Image(); i.src = `data:image/png;base64,${b}`; await i.decode()

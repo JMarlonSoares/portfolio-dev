@@ -23,6 +23,8 @@ export interface Contexto {
   fuso: string
   /** Em produção só é verdadeiro com PAGAMENTO_TESTE=true. */
   pagamentoTeste: boolean
+  /** Liga o simulador de conversa. Sempre falso em produção. */
+  simulador: boolean
 }
 
 export type CodigoErro = 'entrada' | 'login' | 'permissao' | 'nao_encontrado' | 'conflito' | 'regra' | 'limite'

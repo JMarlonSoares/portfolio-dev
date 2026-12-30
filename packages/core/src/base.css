@@ -52,8 +52,9 @@ form{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
 .entrar{width:min(100% - 2rem,27rem);margin:2.5rem auto;display:grid;gap:1.25rem;justify-items:center}.entrar .cartao{width:100%}.entrar-marca{color:var(--texto);text-decoration:none}
 .entrar>a:last-child{padding:.6rem}.rapido{display:grid;gap:.5rem}.rapido p{font-size:.92rem;color:var(--suave)}.rapido .ou{text-align:center;padding-top:.5rem}
 .titulo{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:end}.titulo p{color:var(--suave);margin-top:.3rem}
+@media(min-width:861px){.faixa-demo{position:sticky;top:0;z-index:5}}
 .painel{display:grid;grid-template-columns:15rem minmax(0,1fr);min-height:calc(100dvh - 44px)}
-.painel>aside{background:var(--painel,var(--texto));color:var(--sobrePainel,var(--fundo));padding:1.25rem .9rem;display:flex;flex-direction:column;gap:1.5rem;position:sticky;top:0;height:100dvh;overflow-y:auto}
+.painel>aside{background:var(--painel,var(--texto));color:var(--sobrePainel,var(--fundo));padding:1.25rem .9rem;display:flex;flex-direction:column;gap:1.5rem;position:sticky;top:44px;height:calc(100dvh - 44px);overflow-y:auto}
 .painel>aside>a{color:inherit;text-decoration:none;padding-inline:.4rem}.painel nav{display:grid;gap:.2rem}
 .painel nav a,.painel-conta button{display:flex;gap:.65rem;align-items:center;min-height:44px;padding:.4rem .75rem;border-radius:min(var(--raio),12px);color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;white-space:nowrap}
 .painel nav a.active{background:var(--destaque);color:var(--sobreDestaque);font-weight:600}.painel nav a:hover:not(.active),.painel-conta button:hover{background:#8883}

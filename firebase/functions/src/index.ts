@@ -35,3 +35,9 @@ export const executar = onCall(async (req) => {
     throw new HttpsError('internal', 'Não foi possível concluir. Tente de novo.')
   }
 })
+
+// Só entram na publicação quando ligadas, para os outros sistemas não exigirem segredos da Meta.
+const whatsapp = process.env.WHATSAPP_ATIVO === 'true' ? await import('./whatsapp-funcoes') : null
+export const webhookWhatsApp = whatsapp?.webhookWhatsApp
+export const processarMensagem = whatsapp?.processarMensagem
+export const enviarMensagem = whatsapp?.enviarMensagem

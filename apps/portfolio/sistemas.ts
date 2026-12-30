@@ -1,8 +1,8 @@
 export interface Sistema {
   app: string; tipo: string; marca: string; beneficio: string; recursos: string[]
   fundo: string; texto: string; botao: string; sobreBotao: string
-  /** Telas usadas nas capturas: [rota, papel do acesso rápido]. */
-  capturas: { computador: [string, string?]; celular: [string, string?] }
+  /** Telas usadas nas capturas: [rota, papel do acesso rápido, botões a tocar]. */
+  capturas: { computador: [string, string?, string[]?]; celular: [string, string?, string[]?] }
 }
 /** Entram aqui os sistemas concluídos, na ordem em que aparecem. */
 export const sistemas: Sistema[] = [
@@ -19,5 +19,12 @@ export const sistemas: Sistema[] = [
     recursos: ['Horários livres por serviço e profissional', 'Remarcação e cancelamento com prazo', 'Painel do dia e exportação para planilha'],
     fundo: '#ffb8a3', texto: '#33121f', botao: '#8a1f45', sobreBotao: '#ffffff',
     capturas: { computador: ['agenda/painel', 'Entrar como administrador'], celular: ['agenda/'] },
+  },
+  {
+    app: 'atendimento', tipo: 'Atendimento WhatsApp', marca: 'Petluar',
+    beneficio: 'O bot agenda e tira dúvidas. Quando o assunto pede, uma pessoa assume.',
+    recursos: ['Três modos: regras, IA e os dois juntos', 'Agendamento dentro da conversa', 'Histórico e transferência para a equipe'],
+    fundo: '#cfc6ff', texto: '#1f1a4d', botao: '#4a3aa8', sobreBotao: '#ffffff',
+    capturas: { computador: ['atendimento/', '', ['Consulta na sexta de manhã']], celular: ['atendimento/', '', ['Consulta na sexta de manhã']] },
   },
 ]

@@ -10,7 +10,7 @@ export function mundo(inicial: Record<string, (Doc | Registro)[]>, agora = new D
     agora,
     async agir<N extends NomeAcao>(ator: Ator | null, nome: N, dados: EntradaAcao<N>): Promise<SaidaAcao<N>> {
       const { tx, aplicar } = criarTx(banco)
-      const r = await rodarAcao(acoes[nome] as unknown as Acao, { tx, ator, agora: m.agora, fuso: 'America/Sao_Paulo', pagamentoTeste: true }, dados)
+      const r = await rodarAcao(acoes[nome] as unknown as Acao, { tx, ator, agora: m.agora, fuso: 'America/Sao_Paulo', pagamentoTeste: true, simulador: true }, dados)
       aplicar()
       return r as SaidaAcao<N>
     },

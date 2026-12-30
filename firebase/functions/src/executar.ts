@@ -37,6 +37,6 @@ export async function executarNoFirestore(db: Firestore, p: Pedido) {
   const agora = p.agora ?? new Date()
   if (a.acesso === 'publico' && p.ip) await limitar(db, p.nome, p.ip, agora)
   return db.runTransaction((t) => rodarAcao(a, {
-    tx: txFirestore(db, t), ator: p.ator, agora, fuso: p.fuso ?? 'America/Sao_Paulo', pagamentoTeste: p.pagamentoTeste ?? false,
+    tx: txFirestore(db, t), ator: p.ator, agora, fuso: p.fuso ?? 'America/Sao_Paulo', pagamentoTeste: p.pagamentoTeste ?? false, simulador: false,
   }, p.dados))
 }
