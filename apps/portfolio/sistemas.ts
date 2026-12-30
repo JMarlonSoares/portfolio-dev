@@ -41,4 +41,11 @@ export const sistemas: Sistema[] = [
     fundo: '#14513a', texto: '#ffffff', botao: '#ff8162', sobreBotao: '#10301f',
     capturas: { computador: ['loja/'], celular: ['loja/produto?id=quintal'] },
   },
+  {
+    app: 'logistica', tipo: 'Logística', marca: 'Bem-te-vi',
+    beneficio: 'Cada entrega no mapa, da saída da base à assinatura de quem recebeu.',
+    recursos: ['Rota no mapa e ordem das paradas', 'GPS com consentimento e filtro de leituras ruins', 'Comprovante com assinatura e rastreio público'],
+    fundo: '#ffd21f', texto: '#33200f', botao: '#4a2c14', sobreBotao: '#ffffff',
+    capturas: { computador: ['logistica/painel', 'Entrar como administrador'], celular: ['logistica/rastreio?codigo=DEMO222222'] },
+  },
 ]

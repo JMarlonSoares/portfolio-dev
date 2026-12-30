@@ -13,3 +13,5 @@
 - [ ] Projeto Firebase no plano Blaze
 - [ ] Conta da API oficial do WhatsApp (Meta) e chave de IA
 - [ ] Provedor de pagamento e de frete reais
+- [ ] Serviço de mapas contratado (`VITE_MAPA_TILES`), com a chave restrita ao domínio
+- [ ] Revisar com um advogado o texto de consentimento de localização

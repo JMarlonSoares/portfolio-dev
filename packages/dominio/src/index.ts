@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { acoesAgenda, esquemaAjustesAgenda, esquemaProfissional, esquemaServico } from './agenda'
 import { acoesAtendimento, esquemaEmpresa } from './atendimento'
 import { acoesComuns, esquemaCliente } from './comum'
+import { acoesLogistica } from './logistica'
 import { acoesLoja } from './loja'
 import { acoesOficina } from './oficina'
 
@@ -12,8 +13,9 @@ export * from './atendimento'
 export * from './interpretar'
 export * from './oficina'
 export * from './loja'
+export * from './logistica'
 
-export const acoes = { ...acoesComuns, ...acoesAgenda, ...acoesAtendimento, ...acoesOficina, ...acoesLoja }
+export const acoes = { ...acoesComuns, ...acoesAgenda, ...acoesAtendimento, ...acoesOficina, ...acoesLoja, ...acoesLogistica }
 export type Acoes = typeof acoes
 export type NomeAcao = keyof Acoes
 export type EntradaAcao<N extends NomeAcao> = z.input<Acoes[N]['entrada']>

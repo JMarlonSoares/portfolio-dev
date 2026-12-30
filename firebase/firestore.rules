@@ -64,6 +64,14 @@ service cloud.firestore {
     match /produtos/{id} { allow read: if admin() || resource.data.ativo == true; }
     match /cupons/{id} { allow read: if admin(); }
     match /pedidos/{id} { allow read: if admin() || (request.auth != null && resource.data.clienteUid == request.auth.uid); }
+
+    // Logística: cada entregador lê só o que é dele.
+    function meu(uid) { return papel('entregador') && uid != '' && uid == request.auth.uid; }
+    match /entregadores/{id} { allow read: if admin() || meu(resource.data.uid); }
+    match /entregas/{id} { allow read: if admin() || meu(resource.data.entregadorUid); }
+    match /posicoes/{id} { allow read: if admin() || meu(resource.data.uid); }
+    match /comprovantes/{id} { allow read: if admin(); }
+    match /consentimentos/{id} { allow read: if admin() || meu(resource.data.uid); }
     // <sistemas>
   }
 }
