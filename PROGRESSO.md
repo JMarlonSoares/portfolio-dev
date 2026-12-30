@@ -6,10 +6,10 @@
 - [x] 2 Agenda
 - [x] 3 Atendimento WhatsApp
 - [x] 4 Oficina
+- [x] 5 Loja virtual
 - [x] Página inicial (recebe cada sistema quando fica pronto)
 
 ## Falta
-- [ ] 5 Loja virtual
 - [ ] 6 Logística
 - [ ] 7 Vitrine do jogo
 - [ ] Conferir links publicados e verificação final

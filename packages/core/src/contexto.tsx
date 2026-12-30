@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import type { Doc, Filtro } from '@pf/dominio'
 import type { Backend, Sessao } from './backend/tipos'
 import type { ConfigCliente } from './config'
@@ -16,7 +17,7 @@ export const useApp = () => {
 
 export function Provedor({ config, backend, children }: { config: ConfigCliente; backend: Backend; children: ReactNode }) {
   const [sessao, setSessao] = useState<Sessao | null>()
-  const [aviso, setAviso] = useState<{ texto: string; tipo: 'ok' | 'erro'; n: number } | null>(null)
+  const [aviso, setAviso] = useState<{ texto: string; tipo: 'ok' | 'erro'; n: number; janela: Element | null } | null>(null)
   const n = useRef(0)
   useEffect(() => backend.auth.observar(setSessao), [backend])
   useEffect(() => {
@@ -24,15 +25,27 @@ export function Provedor({ config, backend, children }: { config: ConfigCliente;
     const t = setTimeout(() => setAviso(null), aviso.tipo === 'erro' ? 7000 : 4000)
     return () => clearTimeout(t)
   }, [aviso])
-  const avisar = useCallback((texto: string, tipo: 'ok' | 'erro' = 'ok') => setAviso({ texto, tipo, n: ++n.current }), [])
+  const avisar = useCallback((texto: string, tipo: 'ok' | 'erro' = 'ok') => setAviso({ texto, tipo, n: ++n.current, janela: tipo === 'erro' ? [...document.querySelectorAll('dialog[open]')].at(-1) ?? null : null }), [])
+  // Uma janela aberta cobre a página: o erro aparece dentro dela e os demais avisos sobem para a camada de cima.
+  const caixa = useRef<HTMLDivElement>(null)
+  useEffect(() => { const e = caixa.current; if (!e) return; if (e.matches(':popover-open')) e.hidePopover?.(); if (aviso && !aviso.janela) e.showPopover?.() }, [aviso])
+  // Se a janela fechar antes da hora, o erro volta para a página.
+  useEffect(() => {
+    const j = aviso?.janela
+    if (!j) return
+    const conferir = () => { if (!j.isConnected) setAviso((a) => a && { ...a, janela: null }) }
+    const o = new MutationObserver(conferir)
+    o.observe(document.body, { childList: true, subtree: true })
+    conferir()
+    return () => o.disconnect()
+  }, [aviso])
+  const conteudo = aviso && <div key={aviso.n} className={`aviso aviso-${aviso.tipo}`}>{aviso.texto}<button type="button" aria-label="Fechar aviso" onClick={() => setAviso(null)}>×</button></div>
   const valor = useMemo(() => ({ config, backend, sessao, avisar }), [config, backend, sessao, avisar])
   return (
     <Ctx.Provider value={valor}>
       {children}
-      <div className="avisos" role="status" aria-live="polite">
-        {aviso && <div key={aviso.n} className={`aviso aviso-${aviso.tipo}`}>{aviso.texto}
-          <button type="button" aria-label="Fechar aviso" onClick={() => setAviso(null)}>×</button></div>}
-      </div>
+      <div className="avisos" role="status" aria-live="polite" popover="manual" ref={caixa}>{!aviso?.janela && conteudo}</div>
+      {aviso?.janela && createPortal(<div className="avisos" role="alert">{conteudo}</div>, aviso.janela)}
     </Ctx.Provider>
   )
 }

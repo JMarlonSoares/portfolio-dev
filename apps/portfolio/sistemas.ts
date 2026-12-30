@@ -34,4 +34,11 @@ export const sistemas: Sistema[] = [
     fundo: '#c81e2c', texto: '#ffffff', botao: '#131416', sobreBotao: '#ffffff',
     capturas: { computador: ['oficina/painel', 'Entrar como administrador'], celular: ['oficina/orcamento#demo-orcamento-1006'] },
   },
+  {
+    app: 'loja', tipo: 'Loja virtual', marca: 'Serra Miúda',
+    beneficio: 'Do catálogo ao pedido, com preço, cupom e estoque conferidos pelo sistema.',
+    recursos: ['Busca, variações e carrinho', 'Cupom, frete simulado e checkout de teste', 'Painel de pedidos, produtos e estoque'],
+    fundo: '#14513a', texto: '#ffffff', botao: '#ff8162', sobreBotao: '#10301f',
+    capturas: { computador: ['loja/'], celular: ['loja/produto?id=quintal'] },
+  },
 ]

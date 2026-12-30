@@ -44,7 +44,7 @@ form{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
 .modal{width:min(100vw - 1.5rem,30rem);max-height:min(92dvh,52rem);overflow:auto;border:0;border-radius:var(--raio);padding:1.25rem;background:var(--superficie);color:var(--texto);box-shadow:0 20px 60px #0006}
 .modal.largo{width:min(100vw - 1.5rem,52rem)}.modal::backdrop{background:#0009}.modal>header{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem}.modal>footer{margin-top:1.25rem}
 .fechar{width:44px;height:44px;border:0;background:none;font-size:1.7rem;line-height:1;cursor:pointer;margin:-.5rem}
-.avisos{position:fixed;inset:auto 0 max(1rem,env(safe-area-inset-bottom)) 0;display:grid;justify-items:center;padding-inline:1rem;pointer-events:none;z-index:1000}
+.avisos{margin:0;border:0;background:none;width:auto;height:auto;overflow:visible;padding-block:0;position:fixed;inset:auto 0 max(1rem,env(safe-area-inset-bottom)) 0;display:grid;justify-items:center;padding-inline:1rem;pointer-events:none;z-index:1000}
 .aviso{pointer-events:auto;display:flex;gap:.5rem;align-items:center;background:#1c1d21;color:#fff;padding:.4rem .4rem .4rem 1rem;border-radius:12px;box-shadow:0 8px 30px #0005;max-width:34rem}.aviso-erro{background:#8a1717}.aviso button{border:0;background:none;color:inherit;width:44px;height:44px;font-size:1.3rem;cursor:pointer}
 .faixa-demo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 .5rem;padding:0 .75rem;background:#1c1d21;color:#fff;font-size:.82rem;min-height:44px}
 .faixa-demo>.linha{gap:0}.faixa-demo>.linha>:is(button,a){background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;padding:.7rem .5rem;min-height:44px;font-size:inherit}
